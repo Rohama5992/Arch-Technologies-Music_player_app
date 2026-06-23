@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoWave Music Player</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Icons (optional but professional look) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="sidebar">
+    <h2 class="logo"><i class="fa-solid fa-music"></i> NeoWave</h2>
+
+    <nav>
+      <ul>
+        <li><i class="fa-solid fa-house"></i> Home</li>
+        <li><i class="fa-solid fa-magnifying-glass"></i> Search</li>
+        <li><i class="fa-solid fa-list"></i> Playlist</li>
+        <li><i class="fa-solid fa-heart"></i> Favorites</li>
+      </ul>
+    </nav>
+
+    <div class="playlist-box">
+      <h3>Your Playlists</h3>
+      <div id="playlistContainer"></div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN AREA ================= -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <input type="text" id="searchInput" placeholder="Search songs, artists...">
+      <button onclick="searchSongs()">
+        <i class="fa-solid fa-search"></i>
+      </button>
+    </div>
+
+    <!-- SONG LIST -->
+    <div class="song-section">
+  <h2>Available Songs</h2>
+
+  <div id="songList" class="song-list"></div>
+</div>
+
+    <!-- ================= PLAYER ================= -->
+    <div class="player">
+
+      <div class="song-info">
+        <img id="cover" src="assets/default.jpg" alt="cover">
+        <div>
+          <h4 id="title">No Song Selected</h4>
+          <p id="artist">---</p>
+        </div>
+      </div>
+
+      <audio id="audioPlayer"></audio>
+
+      <div class="controls">
+
+        <button onclick="prevSong()">
+          <i class="fa-solid fa-backward"></i>
+        </button>
+
+        <button onclick="togglePlay()" id="playBtn">
+          <i class="fa-solid fa-play"></i>
+        </button>
+
+        <button onclick="nextSong()">
+          <i class="fa-solid fa-forward"></i>
+        </button>
+
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <input type="range" id="progressBar" value="0">
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-control">
+        <i class="fa-solid fa-volume-low"></i>
+        <input type="range" id="volumeBar" min="0" max="1" step="0.1">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="player.js"></script>
+  <script src="playlist.js"></script>
+  <script src="search.js"></script>
+
+</body>
+</html>
